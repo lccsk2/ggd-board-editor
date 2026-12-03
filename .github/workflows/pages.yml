@@ -35,12 +35,14 @@ jobs:
           unzip -oq workshop-1.5.7-r2.zip -d _site
           test -f _site/workshop-1.5.7-r2/game.html
           test -f _site/previous.html
-      - name: Publish workshop 1.5.7-r3 next to r2
+      - name: Publish workshop 1.5.7-r3 and make it the site entry
         if: ${{ hashFiles('workshop-1.5.7-r3.zip') != '' }}
         run: |
           unzip -oq workshop-1.5.7-r3.zip -d _site
           test -f _site/workshop-1.5.7-r3/game.html
           test -f _site/workshop-1.5.7-r2/game.html
+          cp root-r3/index.html root-r3/release.json _site/
+          grep -q "workshop-1.5.7-r3/" _site/index.html
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload public website
