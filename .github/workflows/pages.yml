@@ -30,6 +30,11 @@ jobs:
           mkdir _site/faction-layout
           unzip -q faction-layout.zip -d _site/faction-layout
           test -f _site/faction-layout/index.html
+      - name: Publish workshop 1.5.7 and keep earlier editors
+        run: |
+          unzip -oq workshop-1.5.7-r2.zip -d _site
+          test -f _site/workshop-1.5.7-r2/game.html
+          test -f _site/previous.html
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload public website
