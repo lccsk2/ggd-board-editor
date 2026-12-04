@@ -11,10 +11,9 @@ concurrency:
   group: pages
   cancel-in-progress: false
 jobs:
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  # Build and deploy run as separate jobs: with both in one job, Deploy Pages twice failed with
+  # "No artifacts named github-pages were found" right after the upload finished.
+  build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -66,6 +65,13 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: _site
+  deploy:
+    needs: build
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
       - name: Deploy Pages
         id: deployment
         uses: actions/deploy-pages@v5
