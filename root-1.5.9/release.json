@@ -1,0 +1,26 @@
+{
+  "version": "1.5.9",
+  "revision": "1.5.9",
+  "distribution": "github-pages",
+  "entry": "workshop-1.5.9/",
+  "earlier": [
+    {
+      "revision": "1.5.8",
+      "entry": "workshop-1.5.8/"
+    },
+    {
+      "revision": "1.5.7-r3",
+      "entry": "workshop-1.5.7-r3/"
+    },
+    {
+      "revision": "1.5.7-r2",
+      "entry": "workshop-1.5.7-r2/"
+    }
+  ],
+  "previous": {
+    "version": "1.4.4",
+    "entry": "previous.html"
+  },
+  "classic": "classic.html",
+  "factionLayout": "faction-layout/"
+}
