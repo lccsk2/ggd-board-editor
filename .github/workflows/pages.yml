@@ -59,6 +59,15 @@ jobs:
           grep -q 'content="mobile-1.5.9"' _site/workshop-1.5.9/game.html
           cp root-1.5.9/index.html root-1.5.9/release.json _site/
           grep -q "'workshop-1.5.9/'" _site/index.html
+      - name: Publish workshop 1.5.10 and make it the site entry
+        if: ${{ hashFiles('workshop-1.5.10.zip') != '' }}
+        run: |
+          unzip -oq workshop-1.5.10.zip -d _site
+          test -f _site/workshop-1.5.10/game.html
+          test -f _site/workshop-1.5.9/game.html
+          grep -q 'content="mobile-1.5.10"' _site/workshop-1.5.10/game.html
+          cp root-1.5.10/index.html root-1.5.10/release.json _site/
+          grep -q "'workshop-1.5.10/'" _site/index.html
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload public website
