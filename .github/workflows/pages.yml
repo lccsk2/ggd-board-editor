@@ -68,6 +68,13 @@ jobs:
           grep -q 'content="mobile-1.5.10"' _site/workshop-1.5.10/game.html
           cp root-1.5.10/index.html root-1.5.10/release.json _site/
           grep -q "'workshop-1.5.10/'" _site/index.html
+      - name: Publish BJQ and the version selector alongside the original workshop
+        run: |
+          unzip -oq workshop-bjq.zip -d _site
+          test -f _site/workshop-bjq/game.html
+          test -f _site/workshop-bjq/index.html
+          test -f _site/workshop-1.5.10/game.html
+          grep -q 'choose-latest' _site/index.html
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload public website
